@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "Ulfan Nayaka Dipta",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 409.8, "left": -131.6, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 106.2, "left": 76.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 428.4, "left": 90.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 455.15,
+      "left": 240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 515.2,
+      "left": 437.6,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -434, "left": 341.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 242.4,
+      "left": -219,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 124.5,
+      "left": -139.9,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "uno:GND.2", "bb1:tn.25", "black", [ "v0" ] ],
+    [ "uno:5V", "bb1:tp.25", "black", [ "v0" ] ],
+    [ "ldr1:VCC", "bb1:tp.21", "gold", [ "v86.4", "h171.2" ] ],
+    [ "ldr1:GND", "bb1:tn.21", "gold", [ "v105.6", "h181.2" ] ],
+    [ "ldr1:AO", "uno:A0", "gold", [ "v19.2", "h352.1" ] ],
+    [ "uno:10", "r1:2", "purple", [ "v38.4", "h173.5", "v307.2" ] ],
+    [ "r1:1", "bb1:24t.a", "purple", [ "v0" ] ],
+    [ "bb1:23t.a", "bb1:tn.15", "purple", [ "h-49.6" ] ],
+    [ "led1:A", "bb1:24t.b", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:23t.b", "", [ "$bb" ] ],
+    [ "bz1:2", "uno:11", "red", [ "h57.2", "v-288", "h345" ] ],
+    [ "bz1:1", "bb1:tn.1", "black", [ "v57.6", "h94.4" ] ],
+    [ "lcd1:VCC", "bb1:tp.10", "limegreen", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:tn.9", "limegreen", [ "h0" ] ],
+    [ "lcd1:SDA", "uno:A4", "limegreen", [ "h0" ] ],
+    [ "lcd1:SCL", "uno:A5", "limegreen", [ "h0" ] ],
+    [ "keypad1:R1", "uno:9", "orange", [ "v76.8", "h-202.4" ] ],
+    [ "keypad1:R2", "uno:8", "orange", [ "v86.4", "h-202.4" ] ],
+    [ "keypad1:R3", "uno:7", "orange", [ "v96", "h-195.9" ] ],
+    [ "keypad1:R4", "uno:6", "orange", [ "v105.6", "h-195.9" ] ],
+    [ "keypad1:C1", "uno:5", "orange", [ "v115.2", "h-195.9" ] ],
+    [ "keypad1:C2", "uno:4", "orange", [ "v124.8", "h-195.9" ] ],
+    [ "keypad1:C3", "uno:3", "orange", [ "v134.4", "h-196.15" ] ],
+    [ "keypad1:C4", "uno:2", "orange", [ "v144", "h-196.4" ] ]
+  ],
+  "dependencies": {}
+}
